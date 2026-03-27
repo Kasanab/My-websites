@@ -1,0 +1,1020 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>Demure Events | Luxury Event Planning</title>
+    
+    <!-- Fonts & Icons -->
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500;600;700&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/flatpickr/dist/flatpickr.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/lightbox2/2.11.4/css/lightbox.min.css">
+    
+    <style>
+        /* ==================== RESET & VARIABLES ==================== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --gold: #d4af7a;
+            --gold-dim: #b89a5c;
+            --gold-light: #ecd9b4;
+            --dark: #0c0a09;
+            --dark-soft: #141210;
+            --charcoal: #1e1b19;
+            --stone: #2a2725;
+            --cream: #faf7f2;
+            --silver: #e8e3da;
+            --transition: all 0.5s cubic-bezier(0.2, 0.9, 0.4, 1.1);
+        }
+
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background: var(--dark);
+            color: var(--cream);
+            overflow-x: hidden;
+            font-weight: 300;
+            line-height: 1.5;
+        }
+
+        h1, h2, h3, .logo-text, .hero-title {
+            font-family: 'Cormorant Garamond', serif;
+            font-weight: 400;
+            letter-spacing: -0.5px;
+        }
+
+        /* ==================== INTRO ANIMATION ==================== */
+        .intro {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: var(--dark);
+            z-index: 10000;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            animation: introFade 1.8s ease-out 1.2s forwards;
+        }
+
+        .intro-inner {
+            text-align: center;
+            animation: introRise 1.2s ease-out;
+        }
+
+        .intro-line {
+            width: 60px;
+            height: 1px;
+            background: var(--gold);
+            margin: 20px auto;
+            animation: introWidth 0.8s ease-out;
+        }
+
+        .intro-logo {
+            font-size: 3.5rem;
+            font-weight: 300;
+            letter-spacing: 6px;
+            color: var(--gold);
+        }
+
+        .intro-text {
+            font-size: 0.8rem;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            color: var(--gold-dim);
+            margin-top: 1rem;
+        }
+
+        @keyframes introFade {
+            0% { opacity: 1; visibility: visible; }
+            100% { opacity: 0; visibility: hidden; }
+        }
+
+        @keyframes introRise {
+            0% { opacity: 0; transform: translateY(30px); }
+            100% { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes introWidth {
+            0% { width: 0; opacity: 0; }
+            100% { width: 60px; opacity: 1; }
+        }
+
+        /* ==================== ARTISTIC INACTIVITY OVERLAY ==================== */
+        .inactivity-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(12, 10, 9, 0.97);
+            backdrop-filter: blur(8px);
+            z-index: 9999;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.8s ease-out;
+            cursor: pointer;
+        }
+
+        .inactivity-overlay.active {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .inactivity-container {
+            position: relative;
+            max-width: 700px;
+            padding: 3rem;
+            text-align: center;
+        }
+
+        .inactivity-circle {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 200px;
+            height: 200px;
+            border: 1px solid rgba(212, 175, 122, 0.2);
+            border-radius: 50%;
+            animation: expandCircle 3s ease-out infinite;
+        }
+
+        .inactivity-circle:nth-child(2) {
+            width: 280px;
+            height: 280px;
+            animation-delay: 1s;
+        }
+
+        .inactivity-circle:nth-child(3) {
+            width: 360px;
+            height: 360px;
+            animation-delay: 2s;
+        }
+
+        @keyframes expandCircle {
+            0% {
+                opacity: 0.5;
+                transform: translate(-50%, -50%) scale(0.8);
+            }
+            100% {
+                opacity: 0;
+                transform: translate(-50%, -50%) scale(1.2);
+            }
+        }
+
+        .inactivity-quote {
+            position: relative;
+            z-index: 2;
+            font-size: 1.8rem;
+            font-family: 'Cormorant Garamond', serif;
+            font-style: italic;
+            font-weight: 300;
+            line-height: 1.4;
+            color: var(--gold);
+            margin-bottom: 1.5rem;
+            letter-spacing: -0.3px;
+        }
+
+        .inactivity-author {
+            position: relative;
+            z-index: 2;
+            font-size: 0.8rem;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            color: var(--gold-dim);
+        }
+
+        .inactivity-line {
+            width: 40px;
+            height: 1px;
+            background: var(--gold);
+            margin: 2rem auto 1rem;
+            position: relative;
+            z-index: 2;
+        }
+
+        .inactivity-tip {
+            position: relative;
+            z-index: 2;
+            font-size: 0.7rem;
+            color: rgba(212, 175, 122, 0.5);
+            letter-spacing: 1px;
+        }
+
+        /* ==================== DISSOLVING HEADER ==================== */
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 1000;
+            padding: 2rem 3rem;
+            transition: all 0.6s cubic-bezier(0.2, 0.9, 0.4, 1.1);
+            background: transparent;
+        }
+
+        header.scrolled {
+            padding: 1rem 3rem;
+            background: rgba(12, 10, 9, 0.85);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid rgba(212, 175, 122, 0.15);
+        }
+
+        header.hidden {
+            opacity: 0;
+            visibility: hidden;
+            transform: translateY(-100%);
+        }
+
+        .nav-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            text-decoration: none;
+            display: flex;
+            align-items: baseline;
+            gap: 8px;
+        }
+
+        .logo-icon {
+            font-size: 1.5rem;
+            color: var(--gold);
+            font-weight: 300;
+        }
+
+        .logo-text h1 {
+            font-size: 1.4rem;
+            font-weight: 300;
+            letter-spacing: 3px;
+            color: var(--cream);
+        }
+
+        .logo-text p {
+            font-size: 0.6rem;
+            letter-spacing: 2px;
+            color: var(--gold-dim);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2.5rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: var(--cream);
+            text-decoration: none;
+            font-size: 0.75rem;
+            font-weight: 400;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            transition: var(--transition);
+            position: relative;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -4px;
+            left: 0;
+            width: 0;
+            height: 1px;
+            background: var(--gold);
+            transition: width 0.3s ease;
+        }
+
+        .nav-links a:hover::after,
+        .nav-links a.active::after {
+            width: 100%;
+        }
+
+        .nav-links a:hover,
+        .nav-links a.active {
+            color: var(--gold);
+        }
+
+        .mobile-menu-btn {
+            display: none;
+            font-size: 1.2rem;
+            cursor: pointer;
+            color: var(--gold);
+        }
+
+        /* ==================== HERO SECTION ==================== */
+        .hero {
+            height: 100vh;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero-slider {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+        }
+
+        .hero-slide {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-size: cover;
+            background-position: center;
+            opacity: 0;
+            transition: opacity 1.8s ease-in-out;
+        }
+
+        .hero-slide.active {
+            opacity: 1;
+        }
+
+        .slide-1 { background-image: linear-gradient(rgba(12,10,9,0.5), rgba(12,10,9,0.6)), url('https://images.unsplash.com/photo-1519167758481-83f550bb49b3?w=1600'); }
+        .slide-2 { background-image: linear-gradient(rgba(12,10,9,0.5), rgba(12,10,9,0.6)), url('https://images.unsplash.com/photo-1464366400600-7168b8af9bc3?w=1600'); }
+        .slide-3 { background-image: linear-gradient(rgba(12,10,9,0.5), rgba(12,10,9,0.6)), url('https://images.unsplash.com/photo-1478146896981-b80fe463b330?w=1600'); }
+        .slide-4 { background-image: linear-gradient(rgba(12,10,9,0.5), rgba(12,10,9,0.6)), url('https://images.unsplash.com/photo-1511795409834-ef04bbd61622?w=1600'); }
+        .slide-5 { background-image: linear-gradient(rgba(12,10,9,0.5), rgba(12,10,9,0.6)), url('https://images.unsplash.com/photo-1532712933882-7c3f0b0a7d4a?w=1600'); }
+        .slide-6 { background-image: linear-gradient(rgba(12,10,9,0.5), rgba(12,10,9,0.6)), url('https://images.unsplash.com/photo-1505236858219-8359eb29e329?w=1600'); }
+        .slide-7 { background-image: linear-gradient(rgba(12,10,9,0.5), rgba(12,10,9,0.6)), url('https://images.unsplash.com/photo-1519225421980-715cb0215aed?w=1600'); }
+        .slide-8 { background-image: linear-gradient(rgba(12,10,9,0.5), rgba(12,10,9,0.6)), url('https://images.unsplash.com/photo-1470058869958-2a77ade41c02?w=1600'); }
+
+        .hero-content {
+            position: relative;
+            z-index: 10;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 0 2rem;
+        }
+
+        .hero-title {
+            font-size: 4.5rem;
+            font-weight: 300;
+            letter-spacing: -1px;
+            margin-bottom: 1rem;
+            line-height: 1.2;
+        }
+
+        .hero-subtitle {
+            font-size: 1rem;
+            font-weight: 300;
+            max-width: 600px;
+            margin-bottom: 2rem;
+            color: var(--silver);
+            letter-spacing: 0.5px;
+        }
+
+        .gold-text {
+            color: var(--gold);
+        }
+
+        .hero-line {
+            width: 60px;
+            height: 1px;
+            background: var(--gold);
+            margin: 1.5rem auto;
+        }
+
+        .cta-button {
+            display: inline-block;
+            padding: 0.8rem 2rem;
+            background: transparent;
+            border: 1px solid var(--gold);
+            color: var(--gold);
+            text-decoration: none;
+            font-size: 0.75rem;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            transition: var(--transition);
+            cursor: pointer;
+        }
+
+        .cta-button:hover {
+            background: var(--gold);
+            color: var(--dark);
+        }
+
+        .slider-dots {
+            position: absolute;
+            bottom: 2rem;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            gap: 0.8rem;
+            z-index: 20;
+        }
+
+        .dot {
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            background: rgba(255,255,255,0.4);
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .dot.active {
+            background: var(--gold);
+            width: 20px;
+            border-radius: 3px;
+        }
+
+        /* ==================== SECTION STYLES ==================== */
+        .section {
+            padding: 100px 5%;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2.2rem;
+            font-weight: 300;
+            margin-bottom: 3rem;
+            letter-spacing: -0.5px;
+        }
+
+        .section-line {
+            width: 50px;
+            height: 1px;
+            background: var(--gold);
+            margin: 1rem auto 0;
+        }
+
+        .grid-3, .grid-4 {
+            display: grid;
+            gap: 2rem;
+        }
+
+        .grid-3 { grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); }
+        .grid-4 { grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); }
+
+        .card {
+            background: var(--dark-soft);
+            padding: 2rem;
+            text-align: center;
+            border: 1px solid rgba(212, 175, 122, 0.1);
+            transition: var(--transition);
+        }
+
+        .card:hover {
+            border-color: rgba(212, 175, 122, 0.3);
+            transform: translateY(-5px);
+        }
+
+        .card-icon {
+            font-size: 2rem;
+            color: var(--gold);
+            margin-bottom: 1rem;
+        }
+
+        .card h3 {
+            font-size: 1.3rem;
+            font-weight: 400;
+            margin-bottom: 0.5rem;
+        }
+
+        .card p {
+            font-size: 0.85rem;
+            color: #aaa;
+            line-height: 1.6;
+        }
+
+        /* Pricing */
+        .price {
+            font-size: 2rem;
+            color: var(--gold);
+            margin: 1rem 0;
+            font-weight: 300;
+        }
+
+        .price span {
+            font-size: 0.8rem;
+            color: #888;
+        }
+
+        .popular {
+            border: 1px solid var(--gold);
+            position: relative;
+        }
+
+        .popular-badge {
+            position: absolute;
+            top: -12px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: var(--gold);
+            color: var(--dark);
+            padding: 0.2rem 1rem;
+            font-size: 0.7rem;
+            letter-spacing: 1px;
+        }
+
+        /* Gallery */
+        .gallery-item {
+            position: relative;
+            overflow: hidden;
+            cursor: pointer;
+        }
+
+        .gallery-item img {
+            width: 100%;
+            height: 280px;
+            object-fit: cover;
+            transition: transform 0.6s;
+        }
+
+        .gallery-item:hover img {
+            transform: scale(1.03);
+        }
+
+        .gallery-caption {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            padding: 1rem;
+            background: linear-gradient(transparent, rgba(0,0,0,0.7));
+            color: white;
+            font-size: 0.8rem;
+        }
+
+        /* Booking */
+        .booking-container {
+            display: grid;
+            grid-template-columns: 1fr 1.5fr;
+            gap: 3rem;
+            background: var(--dark-soft);
+            padding: 2rem;
+            border: 1px solid rgba(212, 175, 122, 0.1);
+        }
+
+        .booking-form input, .booking-form select, .booking-form textarea {
+            width: 100%;
+            padding: 0.8rem;
+            margin-bottom: 1rem;
+            background: rgba(255,255,255,0.03);
+            border: 1px solid rgba(212, 175, 122, 0.2);
+            color: white;
+            font-family: inherit;
+            font-size: 0.85rem;
+        }
+
+        .booking-form input:focus, .booking-form select:focus, .booking-form textarea:focus {
+            outline: none;
+            border-color: var(--gold);
+        }
+
+        /* Footer */
+        footer {
+            border-top: 1px solid rgba(212, 175, 122, 0.1);
+            padding: 3rem 5% 1.5rem;
+            margin-top: 2rem;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .footer-col h4 {
+            font-size: 1rem;
+            font-weight: 400;
+            letter-spacing: 1px;
+            margin-bottom: 1rem;
+            color: var(--gold);
+        }
+
+        .footer-col p, .footer-col a {
+            color: #888;
+            text-decoration: none;
+            font-size: 0.8rem;
+            line-height: 1.8;
+        }
+
+        .footer-col a:hover {
+            color: var(--gold);
+        }
+
+        .social-links {
+            display: flex;
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+
+        .social-links a {
+            width: 32px;
+            height: 32px;
+            border: 1px solid rgba(212, 175, 122, 0.2);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: var(--transition);
+        }
+
+        .social-links a:hover {
+            border-color: var(--gold);
+            color: var(--gold);
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 2rem;
+            margin-top: 2rem;
+            border-top: 1px solid rgba(255,255,255,0.05);
+            font-size: 0.7rem;
+            color: #555;
+        }
+
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+                position: absolute;
+                top: 100%;
+                left: 0;
+                width: 100%;
+                background: var(--dark);
+                flex-direction: column;
+                padding: 2rem;
+                text-align: center;
+                gap: 1rem;
+            }
+            .nav-links.active { display: flex; }
+            .mobile-menu-btn { display: block; }
+            .hero-title { font-size: 2.5rem; }
+            .booking-container { grid-template-columns: 1fr; }
+            header { padding: 1rem 1.5rem; }
+            header.scrolled { padding: 0.8rem 1.5rem; }
+            .inactivity-quote { font-size: 1.2rem; }
+        }
+    </style>
+</head>
+<body>
+
+<!-- INTRO -->
+<div class="intro">
+    <div class="intro-inner">
+        <div class="intro-logo">DE</div>
+        <div class="intro-line"></div>
+        <div class="intro-text">Demure Events</div>
+    </div>
+</div>
+
+<!-- ARTISTIC INACTIVITY OVERLAY -->
+<div class="inactivity-overlay" id="inactivityOverlay">
+    <div class="inactivity-container">
+        <div class="inactivity-circle"></div>
+        <div class="inactivity-circle"></div>
+        <div class="inactivity-circle"></div>
+        <div class="inactivity-quote" id="inactivityQuote">"Elegance is refusal."</div>
+        <div class="inactivity-author" id="inactivityAuthor">- Coco Chanel</div>
+        <div class="inactivity-line"></div>
+        <div class="inactivity-tip">⟡ return ⟡</div>
+    </div>
+</div>
+
+<!-- HEADER - DISSOLVING -->
+<header id="mainHeader">
+    <div class="nav-container">
+        <a href="#" class="logo" data-page="home">
+            <div class="logo-icon">✦</div>
+            <div class="logo-text">
+                <h1>Demure</h1>
+                <p>EVENTS</p>
+            </div>
+        </a>
+        <ul class="nav-links">
+            <li><a data-page="home" class="active">Studio</a></li>
+            <li><a data-page="pricing">Investment</a></li>
+            <li><a data-page="vendors">Atelier</a></li>
+            <li><a data-page="blog">Journal</a></li>
+            <li><a data-page="gallery">Archive</a></li>
+            <li><a data-page="booking">Inquire</a></li>
+        </ul>
+        <div class="mobile-menu-btn">
+            <i class="fas fa-bars"></i>
+        </div>
+    </div>
+</header>
+
+<!-- MAIN CONTENT -->
+<div id="pageContainer"></div>
+
+<!-- FOOTER -->
+<footer>
+    <div class="footer-grid">
+        <div class="footer-col">
+            <h4>Demure</h4>
+            <p>Crafting quiet elegance for life's most meaningful moments.</p>
+            <div class="social-links">
+                <a href="#"><i class="fab fa-instagram"></i></a>
+                <a href="#"><i class="fab fa-pinterest"></i></a>
+                <a href="#"><i class="fab fa-facebook-f"></i></a>
+            </div>
+        </div>
+        <div class="footer-col">
+            <h4>Navigate</h4>
+            <p><a href="#" data-page="home">Studio</a></p>
+            <p><a href="#" data-page="pricing">Investment</a></p>
+            <p><a href="#" data-page="vendors">Atelier</a></p>
+            <p><a href="#" data-page="blog">Journal</a></p>
+            <p><a href="#" data-page="gallery">Archive</a></p>
+        </div>
+        <div class="footer-col">
+            <h4>Connect</h4>
+            <p>hello@demure.com</p>
+            <p>+1 (888) 456-7890</p>
+            <p>Los Angeles / New York</p>
+        </div>
+        <div class="footer-col">
+            <h4>Studio Hours</h4>
+            <p>Monday - Friday</p>
+            <p>10am — 6pm</p>
+            <p>By appointment only</p>
+        </div>
+    </div>
+    <div class="footer-bottom">
+        <p>© 2024 Demure Events — All rights reserved</p>
+    </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/flatpickr"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/lightbox2/2.11.4/js/lightbox.min.js"></script>
+
+<script>
+    // ==================== EXTENSIVE QUOTE LIBRARY (75+ quotes) ====================
+    const quotes = [
+        { text: "Elegance is refusal.", author: "Coco Chanel" },
+        { text: "Simplicity is the ultimate sophistication.", author: "Leonardo da Vinci" },
+        { text: "Luxury must be comfortable, otherwise it is not luxury.", author: "Coco Chanel" },
+        { text: "The details are not the details. They make the design.", author: "Charles Eames" },
+        { text: "Style is a way to say who you are without having to speak.", author: "Rachel Zoe" },
+        { text: "Elegance is not about being noticed, it's about being remembered.", author: "Giorgio Armani" },
+        { text: "Make it simple, but significant.", author: "Don Draper" },
+        { text: "Beauty begins the moment you decide to be yourself.", author: "Coco Chanel" },
+        { text: "The joy of dressing is an art.", author: "John Galliano" },
+        { text: "Fashion fades, only style remains the same.", author: "Coco Chanel" },
+        { text: "The best things in life are not things.", author: "Art Buchwald" },
+        { text: "Less is more.", author: "Ludwig Mies van der Rohe" },
+        { text: "Simplicity is the keynote of all true elegance.", author: "Coco Chanel" },
+        { text: "Create memories that will last a lifetime.", author: "Unknown" },
+        { text: "Every detail tells a story.", author: "Unknown" },
+        { text: "Where there is perfection, there is elegance.", author: "Unknown" },
+        { text: "The difference between ordinary and extraordinary is that little extra.", author: "Jimmy Johnson" },
+        { text: "Good design is as little design as possible.", author: "Dieter Rams" },
+        { text: "Perfection is achieved not when there is nothing more to add, but when there is nothing left to take away.", author: "Antoine de Saint-Exupéry" },
+        { text: "Luxury is in each detail.", author: "Hubert de Givenchy" },
+        { text: "Style is knowing who you are, what you want to say, and not giving a damn.", author: "Gore Vidal" },
+        { text: "Elegance is not about wealth, it's about taste.", author: "Unknown" },
+        { text: "The most beautiful things are those that madness creates and reason writes about.", author: "André Gide" },
+        { text: "Art is the elimination of the unnecessary.", author: "Pablo Picasso" },
+        { text: "Have nothing in your house that you do not know to be useful, or believe to be beautiful.", author: "William Morris" },
+        { text: "The pursuit of perfection makes you blind to the beauty of imperfection.", author: "Unknown" },
+        { text: "True luxury is being able to enjoy the moment.", author: "Unknown" },
+        { text: "Elegance is the only beauty that never fades.", author: "Audrey Hepburn" },
+        { text: "The soul of a journey is liberty, perfect liberty, to think, feel, do just as one pleases.", author: "William Hazlitt" },
+        { text: "Happiness is not a goal; it is a by-product.", author: "Eleanor Roosevelt" },
+        { text: "The art of living is more like wrestling than dancing.", author: "Marcus Aurelius" },
+        { text: "To create something exceptional, your mindset must be relentlessly focused on the smallest detail.", author: "Giorgio Armani" },
+        { text: "Life is a party. Dress like it.", author: "Audrey Hepburn" },
+        { text: "The greatest luxury is time.", author: "Unknown" },
+        { text: "Elegance is the balance between simplicity and complexity.", author: "Unknown" },
+        { text: "A room should never allow the eye to settle in one place.", author: "Elsie de Wolfe" },
+        { text: "The home should be the treasure chest of living.", author: "Le Corbusier" },
+        { text: "Light is the key to all beauty.", author: "Unknown" },
+        { text: "Details create the big picture.", author: "Sanford I. Weill" },
+        { text: "The smallest details make the biggest difference.", author: "Unknown" },
+        { text: "Grace is the absence of effort.", author: "Unknown" },
+        { text: "Poetry is the art of creating imaginary gardens with real toads.", author: "Marianne Moore" },
+        { text: "The quieter you become, the more you can hear.", author: "Ram Dass" },
+        { text: "Stillness is where creativity and solutions are found.", author: "Unknown" },
+        { text: "We are what we repeatedly do. Excellence, then, is not an act, but a habit.", author: "Aristotle" },
+        { text: "Quality is not an act, it is a habit.", author: "Aristotle" },
+        { text: "The pursuit of truth and beauty is a sphere of activity in which we are permitted to remain children all our lives.", author: "Albert Einstein" },
+        { text: "Beauty is truth, truth beauty.", author: "John Keats" },
+        { text: "I believe in the power of simplicity.", author: "Unknown" },
+        { text: "Keep it simple. Keep it honest.", author: "Unknown" },
+        { text: "True elegance is effortless.", author: "Unknown" },
+        { text: "Luxury is the opposite of vulgarity.", author: "Coco Chanel" },
+        { text: "I don't do fashion, I am fashion.", author: "Coco Chanel" },
+        { text: "In order to be irreplaceable, one must always be different.", author: "Coco Chanel" },
+        { text: "The most courageous act is still to think for yourself. Aloud.", author: "Coco Chanel" },
+        { text: "Nature gives you the face you have at twenty; it is up to you to merit the face you have at fifty.", author: "Coco Chanel" },
+        { text: "A girl should be two things: classy and fabulous.", author: "Coco Chanel" },
+        { text: "The best color in the whole world is the one that looks good on you.", author: "Coco Chanel" },
+        { text: "I only drink Champagne on two occasions: when I am in love and when I am not.", author: "Coco Chanel" },
+        { text: "An interior is the natural projection of the soul.", author: "Coco Chanel" },
+        { text: "There is no beauty that is without some strangeness.", author: "Edgar Allan Poe" },
+        { text: "Beauty is eternity gazing at itself in a mirror.", author: "Kahlil Gibran" },
+        { text: "Everything has its beauty, but not everyone sees it.", author: "Confucius" },
+        { text: "The soul that sees beauty may sometimes walk alone.", author: "Johann Wolfgang von Goethe" },
+        { text: "Beauty is not in the face; beauty is a light in the heart.", author: "Kahlil Gibran" },
+        { text: "The best part of beauty is that which no picture can express.", author: "Francis Bacon" },
+        { text: "Beauty is how you feel inside, and it reflects in your eyes.", author: "Sophia Loren" },
+        { text: "True beauty is born through our actions and aspirations.", author: "Unknown" },
+        { text: "Elegance is not a quality you put on, it's something you become.", author: "Unknown" },
+        { text: "The art of celebration is the art of presence.", author: "Unknown" },
+        { text: "Moments become memories when we honor them with attention.", author: "Unknown" },
+        { text: "Celebrate what you want to see more of.", author: "Tom Peters" },
+        { text: "Life is a celebration. Every moment is an invitation.", author: "Unknown" },
+        { text: "The best parties are the ones where no one wants to leave.", author: "Unknown" },
+        { text: "A party without cake is just a meeting.", author: "Julia Child" },
+        { text: "Let us celebrate the occasion with wine and sweet words.", author: "Plautus" }
+    ];
+    
+    // ==================== INACTIVITY DETECTION ====================
+    let inactivityTimer;
+    let lastQuoteIndex = -1;
+    
+    function getRandomQuote() {
+        let newIndex;
+        do {
+            newIndex = Math.floor(Math.random() * quotes.length);
+        } while (newIndex === lastQuoteIndex && quotes.length > 1);
+        lastQuoteIndex = newIndex;
+        return quotes[newIndex];
+    }
+    
+    function showInactivityOverlay() {
+        const overlay = document.getElementById('inactivityOverlay');
+        const quote = getRandomQuote();
+        document.getElementById('inactivityQuote').textContent = `"${quote.text}"`;
+        document.getElementById('inactivityAuthor').textContent = `— ${quote.author}`;
+        overlay.classList.add('active');
+    }
+    
+    function hideInactivityOverlay() {
+        document.getElementById('inactivityOverlay').classList.remove('active');
+        resetInactivityTimer();
+    }
+    
+    function resetInactivityTimer() {
+        clearTimeout(inactivityTimer);
+        inactivityTimer = setTimeout(showInactivityOverlay, 35000);
+    }
+    
+    window.addEventListener('load', resetInactivityTimer);
+    ['mousemove', 'keypress', 'click', 'scroll', 'touchstart'].forEach(event => {
+        document.addEventListener(event, resetInactivityTimer);
+    });
+    document.getElementById('inactivityOverlay').addEventListener('click', hideInactivityOverlay);
+    
+    // ==================== DISSOLVING HEADER ====================
+    let lastScroll = 0;
+    let scrollTimeout;
+    
+    window.addEventListener('scroll', () => {
+        const header = document.getElementById('mainHeader');
+        const currentScroll = window.pageYOffset;
+        
+        if (currentScroll > 50) {
+            header.classList.add('scrolled');
+        } else {
+            header.classList.remove('scrolled');
+        }
+        
+        if (currentScroll > lastScroll && currentScroll > 300) {
+            header.classList.add('hidden');
+        } else if (currentScroll < lastScroll) {
+            header.classList.remove('hidden');
+        }
+        
+        clearTimeout(scrollTimeout);
+        scrollTimeout = setTimeout(() => {
+            header.classList.remove('hidden');
+        }, 150);
+        
+        lastScroll = currentScroll;
+    });
+    
+    // ==================== PAGE NAVIGATION ====================
+    function getHomeHTML() {
+        return `
+            <section class="hero">
+                <div class="hero-slider">
+                    <div class="hero-slide slide-1 active"></div>
+                    <div class="hero-slide slide-2"></div>
+                    <div class="hero-slide slide-3"></div>
+                    <div class="hero-slide slide-4"></div>
+                    <div class="hero-slide slide-5"></div>
+                    <div class="hero-slide slide-6"></div>
+                    <div class="hero-slide slide-7"></div>
+                    <div class="hero-slide slide-8"></div>
+                </div>
+                <div class="hero-content">
+                    <div class="hero-title">Where <span class="gold-text">stillness</span><br>meets celebration</div>
+                    <div class="hero-line"></div>
+                    <div class="hero-subtitle">Curated experiences for those who value quiet luxury and effortless elegance.</div>
+                    <a href="#" class="cta-button" data-page="booking">Begin the conversation</a>
+                </div>
+                <div class="slider-dots">
+                    <div class="dot active"></div><div class="dot"></div><div class="dot"></div><div class="dot"></div>
+                    <div class="dot"></div><div class="dot"></div><div class="dot"></div><div class="dot"></div>
+                </div>
+            </section>
+            <div class="section">
+                <h2 class="section-title">Philosophy</h2>
+                <div class="section-line"></div>
+                <div style="max-width: 700px; margin: 2rem auto; text-align: center; font-size: 0.95rem; line-height: 1.8; color: #aaa;">
+                    We believe the most memorable events are not the loudest, but the most intentional. Every detail, a whisper. Every moment, a memory.
+                </div>
+            </div>
+            <div class="section">
+                <h2 class="section-title">Services</h2>
+                <div class="section-line"></div>
+                <div class="grid-3" style="margin-top: 3rem;">
+                    <div class="card"><div class="card-icon"><i class="far fa-gem"></i></div><h3>Weddings</h3><p>Intimate ceremonies to grand celebrations, crafted with restraint and refinement.</p></div>
+                    <div class="card"><div class="card-icon"><i class="far fa-building"></i></div><h3>Corporate</h3><p>Events that reflect your brand's identity with quiet confidence.</p></div>
+                    <div class="card"><div class="card-icon"><i class="far fa-calendar-alt"></i></div><h3>Private</h3><p>Milestone celebrations that feel deeply personal and effortlessly elegant.</p></div>
+                </div>
+            </div>
+            <div class="section">
+                <h2 class="section-title">Elements</h2>
+                <div class="section-line"></div>
+                <div class="grid-4" style="margin-top: 3rem;">
+                    <div class="card"><div class="card-icon"><i class="fas fa-campground"></i></div><h4>Tents</h4><p>Clearspan structures, draped in silence.</p></div>
+                    <div class="card"><div class="card-icon"><i class="fas fa-lightbulb"></i></div><h4>Lighting</h4><p>Architectural illumination that sculpts space.</p></div>
+                    <div class="card"><div class="card-icon"><i class="fas fa-utensils"></i></div><h4>Cuisine</h4><p>Gastronomy as an art form.</p></div>
+                    <div class="card"><div class="card-icon"><i class="fas fa-music"></i></div><h4>Sound</h4><p>Curated auditory experiences.</p></div>
+                </div>
+            </div>
+        `;
+    }
+    
+    function getPricingHTML() {
+        return `<div class="section" style="padding-top: 120px;"><h2 class="section-title">Investment</h2><div class="section-line"></div><div class="grid-3" style="margin-top: 3rem;"><div class="card"><h3>Essential</h3><div class="price">$5k<span>+</span></div><p>Day-of coordination</p><div class="hero-line" style="margin:1rem auto;"></div><ul style="list-style:none; font-size:0.8rem;"><li style="margin:0.5rem 0;">✦ Timeline & logistics</li><li>✦ Vendor management</li><li>✦ 4-hour coverage</li></ul></div><div class="card popular"><div class="popular-badge">SIGNATURE</div><h3>Signature</h3><div class="price">$12k<span>+</span></div><p>Full planning & design</p><div class="hero-line" style="margin:1rem auto;"></div><ul style="list-style:none; font-size:0.8rem;"><li style="margin:0.5rem 0;">✦ Venue scouting</li><li>✦ Custom decor</li><li>✦ Lighting design</li><li>✦ Guest experience</li></ul></div><div class="card"><h3>Imperial</h3><div class="price">$25k<span>+</span></div><p>White-glove service</p><div class="hero-line" style="margin:1rem auto;"></div><ul style="list-style:none; font-size:0.8rem;"><li style="margin:0.5rem 0;">✦ Everything in Signature</li><li>✦ Premium entertainment</li><li>✦ Michelin catering</li><li>✦ 24/7 coordinator</li></ul></div></div><div style="text-align:center; margin-top:3rem; font-size:0.8rem; color:#666;">Custom proposals available for destination events and multi-day celebrations.</div></div>`;
+    }
+    
+    function getVendorsHTML() {
+        return `<div class="section" style="padding-top: 120px;"><h2 class="section-title">Atelier</h2><div class="section-line"></div><div class="grid-3" style="margin-top: 3rem;"><div class="card"><div class="card-icon"><i class="fas fa-camera"></i></div><h3>Lens & Light</h3><p>Photography that captures the unspoken.</p></div><div class="card"><div class="card-icon"><i class="fas fa-wine-bottle"></i></div><h3>Gourmet Affairs</h3><p>Michelin-trained culinary artisans.</p></div><div class="card"><div class="card-icon"><i class="fas fa-dj"></i></div><h3>Elite Music</h3><p>Curated soundscapes for every moment.</p></div><div class="card"><div class="card-icon"><i class="fas fa-flower"></i></div><h3>Botanical Luxe</h3><p>Floral poetry in every arrangement.</p></div><div class="card"><div class="card-icon"><i class="fas fa-couch"></i></div><h3>Rental Co.</h3><p>Furniture as sculpture.</p></div><div class="card"><div class="card-icon"><i class="fas fa-cake-candles"></i></div><h3>Sugar Euphoria</h3><p>Edible art, meticulously crafted.</p></div></div></div>`;
+    }
+    
+    function getBlogHTML() {
+        const posts = [
+            { title: "The Art of Quiet Celebration", date: "March 2024", cat: "Philosophy" },
+            { title: "Why Less is More in Event Design", date: "February 2024", cat: "Design" },
+            { title: "A Guide to Intentional Gatherings", date: "January 2024", cat: "Planning" }
+        ];
+        return `<div class="section" style="padding-top: 120px;"><h2 class="section-title">Journal</h2><div class="section-line"></div><div class="grid-3" style="margin-top: 3rem;">${posts.map(p => `<div class="card"><h3>${p.title}</h3><p style="color:var(--gold); font-size:0.7rem;">${p.cat} • ${p.date}</p><p style="margin-top:1rem;">Reflections on creating space for meaningful connection.</p></div>`).join('')}</div></div>`;
+    }
+    
+    function getGalleryHTML() {
+        const images = ["https://images.unsplash.com/photo-1519225421980-715cb0215aed?w=800","https://images.unsplash.com/photo-1519167758481-83f550bb49b3?w=800","https://images.unsplash.com/photo-1470058869958-2a77ade41c02?w=800","https://images.unsplash.com/photo-1464366400600-7168b8af9bc3?w=800"];
+        return `<div class="section" style="padding-top: 120px;"><h2 class="section-title">Archive</h2><div class="section-line"></div><div class="grid-3" style="margin-top: 3rem;">${images.map(img => `<div class="gallery-item"><a href="${img}" data-lightbox="gallery"><img src="${img}" alt="Gallery"><div class="gallery-caption">Quiet elegance</div></a></div>`).join('')}</div></div>`;
+    }
+    
+    function getBookingHTML() {
+        return `<div class="section" style="padding-top: 120px;"><h2 class="section-title">Inquire</h2><div class="section-line"></div><div class="booking-container" style="margin-top: 3rem;"><div><input type="text" id="datepicker" placeholder="Select your date" style="width:100%; padding:1rem; background:rgba(255,255,255,0.03); border:1px solid rgba(212,175,122,0.2); color:white;"><div style="margin-top:1rem; font-size:0.8rem; color:#888;"><p>Selected: <span id="selectedDate">—</span></p><p>Complimentary consultation</p></div></div><form id="bookingForm" class="booking-form"><input type="text" placeholder="Name" required><input type="email" placeholder="Email" required><select><option>Wedding</option><option>Corporate</option><option>Private</option></select><textarea rows="3" placeholder="Tell us about your vision..."></textarea><button type="submit" class="cta-button" style="width:100%;">Send inquiry</button></form></div></div>`;
+    }
+    
+    const pages = { home: getHomeHTML, pricing: getPricingHTML, vendors: getVendorsHTML, blog: getBlogHTML, gallery: getGalleryHTML, booking: getBookingHTML };
+    
+    function loadPage(page) {
+        document.getElementById('pageContainer').innerHTML = pages[page]();
+        document.querySelectorAll('.nav-links a, .footer-col a').forEach(link => link.classList.remove('active'));
+        document.querySelectorAll(`[data-page="${page}"]`).forEach(el => el.classList.add('active'));
+        if (page === 'home') initHeroSlider();
+        if (page === 'booking') { flatpickr("#datepicker", { minDate: "today" }); document.getElementById('bookingForm')?.addEventListener('submit', e => { e.preventDefault(); alert("Inquiry received. We'll respond within 24 hours."); }); }
+        if (page === 'gallery') lightbox.option({ resizeDuration: 200 });
+        window.scrollTo(0, 0);
+    }
+    
+    function initHeroSlider() {
+        let idx = 0, slides = document.querySelectorAll('.hero-slide'), dots = document.querySelectorAll('.dot'), interval;
+        function show(i) { slides.forEach(s => s.classList.remove('active')); dots.forEach(d => d.classList.remove('active')); slides[i].classList.add('active'); dots[i].classList.add('active'); idx = i; }
+        function next() { show((idx + 1) % slides.length); }
+        interval = setInterval(next, 5000);
+        dots.forEach((d, i) => d.addEventListener('click', () => { clearInterval(interval); show(i); interval = setInterval(next, 5000); }));
+    }
+    
+    document.querySelectorAll('.nav-links a, .footer-col a').forEach(link => {
+        link.addEventListener('click', e => { e.preventDefault(); if(link.getAttribute('data-page')) loadPage(link.getAttribute('data-page')); });
+    });
+    document.querySelector('.mobile-menu-btn').addEventListener('click', () => document.querySelector('.nav-links').classList.toggle('active'));
+    loadPage('home');
+</script>
+</body>
+</html>
